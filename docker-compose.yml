@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  s3-file-manager:
+    build: .
+    container_name: s3-file-manager
+    ports:
+      - "8833:8833"
+    volumes:
+      # Mount the entire application as a volume
+      - .:/app
+      # Prevent node_modules from being overwritten
+      - /app/node_modules
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - s3-manager-network
+
+networks:
+  s3-manager-network:
+    driver: bridge

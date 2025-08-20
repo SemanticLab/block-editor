@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semlab Block Text Editor</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Semlab Block Text Editor</h1>
+            <div class="header-actions">
+                <span class="user-info">texts/ directory • <%= user.username %></span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="filter-box">
+                    <input type="text" id="filterInput" placeholder="Filter items..." autocomplete="off">
+                    <button id="clearFilterBtn" class="btn btn-secondary" title="Clear filter">×</button>
+                </div>
+                
+                <div class="breadcrumb" id="breadcrumb">
+                    <span class="breadcrumb-item" data-path="">Root</span>
+                </div>
+                
+                <div class="toolbar">
+                    <button id="newFileBtn" class="btn btn-primary" title="Create new file">+ New File</button>
+                    <button id="refreshBtn" class="btn btn-secondary" title="Refresh file list">↻ Refresh</button>
+                </div>
+                
+                <div class="file-browser" id="fileBrowser">
+                    <div class="loading">Loading...</div>
+                </div>
+            </div>
+            
+            <div class="editor-panel">
+                <div class="editor-header">
+                    <span id="currentFile">No file selected</span>
+                    <div class="editor-actions">
+                        <button id="saveBtn" class="btn btn-success" disabled>Save</button>
+                        <button id="deleteBtn" class="btn btn-danger" disabled>Delete</button>
+                    </div>
+                </div>
+                
+                <textarea id="fileEditor" placeholder="Select a file to edit..."></textarea>
+            </div>
+        </div>
+    </div>
+    
+    <!-- New File Modal -->
+    <div id="newFileModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Create New File</h2>
+            <input type="text" id="newFileName" placeholder="Enter file name (e.g., document or document.txt)" autocomplete="off">
+            <div class="modal-actions">
+                <button id="createFileBtn" class="btn btn-primary">Create</button>
+                <button id="cancelNewFileBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Rename File Modal -->
+    <div id="renameModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Rename File</h2>
+            <input type="text" id="renameInput" placeholder="Enter new name" autocomplete="off">
+            <div class="modal-actions">
+                <button id="confirmRenameBtn" class="btn btn-primary">Rename</button>
+                <button id="cancelRenameBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/js/app.js"></script>
+</body>
+</html>
